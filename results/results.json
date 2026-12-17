@@ -1,0 +1,129 @@
+{
+ "primary_metric": "mean_abs_error_vs_human",
+ "direction": "min",
+ "metric_labels": {
+  "mean_abs_error_vs_human": "Erreur absolue moyenne au taux humain",
+  "ci_coverage": "Couverture du taux humain par l'IC 95 %",
+  "ci_width": "Largeur moyenne de l'IC 95 %",
+  "threshold_decision_flip_rate": "Part de décisions de seuil erronées",
+  "alpha_estimate": "α estimé (vrais positifs du juge)",
+  "beta_estimate": "β estimé (faux positifs du juge)"
+ },
+ "dataset": {
+  "name": "imerad-kv/memerag (fr)",
+  "config": "default",
+  "split": "train",
+  "n_examples": 539
+ },
+ "approaches": [
+  {
+   "name": "Taux brut du juge + IC de Wald",
+   "role": "reference",
+   "metrics": {
+    "alpha_estimate": null,
+    "beta_estimate": null,
+    "mean_abs_error_vs_human": 0.05110021786492371,
+    "ci_coverage": 0.165,
+    "ci_width": 0.08992468445870726,
+    "threshold_decision_flip_rate": 0.171
+   },
+   "ci95": {
+    "mean_abs_error_vs_human": [
+     0.050119825708060964,
+     0.05210239651416119
+    ],
+    "ci_coverage": [
+     0.115,
+     0.215
+    ],
+    "ci_width": [
+     0.08989088383760159,
+     0.08995880719345867
+    ],
+    "threshold_decision_flip_rate": [
+     0.16449999999999998,
+     0.17700000000000002
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.01,
+    "p95": 0.01,
+    "n": 800
+   },
+   "notes": "Aucune étiquette humaine utilisée ; 200 tirages, mêmes lots que la correction."
+  },
+  {
+   "name": "Taux corrigé α/β + IC méthode delta",
+   "role": "new",
+   "metrics": {
+    "alpha_estimate": 0.7659999999999999,
+    "beta_estimate": 0.295375,
+    "mean_abs_error_vs_human": 0.08763727958941757,
+    "ci_coverage": 0.975,
+    "ci_width": 0.4677814326276014,
+    "threshold_decision_flip_rate": 0.287
+   },
+   "ci95": {
+    "mean_abs_error_vs_human": [
+     0.07808138941315772,
+     0.09772450729011521
+    ],
+    "ci_coverage": [
+     0.95,
+     0.995
+    ],
+    "ci_width": [
+     0.4559539159056342,
+     0.48165863125652697
+    ],
+    "threshold_decision_flip_rate": [
+     0.2804999999999999,
+     0.2929999999999999
+    ],
+    "alpha_estimate": [
+     0.758125,
+     0.773875
+    ],
+    "beta_estimate": [
+     0.28712499999999996,
+     0.3035
+    ]
+   },
+   "latency_ms": {
+    "p50": 0.02,
+    "p95": 0.02,
+    "n": 800
+   },
+   "notes": "40 réussites + 40 échecs humains par tirage, 200 tirages ; séparation α−β insuffisante dans 0% des tirages (IC [0, 1] alors)."
+  }
+ ],
+ "phase": "public",
+ "scale": "full",
+ "seed": 42,
+ "date": "2026-12-17T02:15:01+00:00",
+ "environment": {
+  "python": "3.12.16",
+  "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "ram_gb": 15.6,
+  "device": "cpu",
+  "gpu": null,
+  "scale": "full",
+  "versions": {
+   "torch": "2.16.0+cpu",
+   "transformers": "5.27.1",
+   "datasets": "5.2.0",
+   "sentence-transformers": "6.3.0",
+   "scikit-learn": "1.10.0",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "openai": "3.72.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
